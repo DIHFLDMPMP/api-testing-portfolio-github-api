@@ -1,0 +1,89 @@
+# API Testing Portfolio — OnAir Scheduling API
+
+A QA testing project demonstrating API test design for a **TV broadcast scheduling system**, modeled on real-world industry platforms (in the style of Operative's OnAir). Since the production system isn't publicly accessible, this project defines its own realistic API contract and tests it against a **Postman Mock Server** — a standard approach for validating an API's behavior and business rules independently of a live backend.
+
+## 📋 Overview
+
+This project showcases QA skills grounded in genuine broadcast-industry domain knowledge: scheduling conflict detection, licensing rights windows, regional restrictions, broadcast-day boundaries, concurrency handling, and role-based access — going well beyond a typical CRUD API test suite.
+
+**API under test:** Self-designed contract, served via a Postman Mock Server (`https://your-mock-id.mock.pstmn.io`)
+**Full API reference:** [`onair-scheduling-api-documentation.md`](onair-scheduling-api-documentation.md)
+
+## ✅ What's Covered
+
+- **Functional testing** — program and schedule CRUD operations
+- **Scheduling conflict detection** — overlapping slots, duration mismatches, ad break validation
+- **Boundary testing** — midnight rollover, broadcast-day boundaries, min/max program duration
+- **Business rule validation** — licensing rights windows, regional blackout restrictions, rerun overlap
+- **State transition testing** — Draft → Scheduled → Published → Aired / Canceled lifecycle
+- **Concurrency testing** — simultaneous edits, optimistic locking
+- **Security/role testing** — Viewer / Scheduler / Approver permission boundaries
+- **Referential integrity** — deletion of in-use resources
+- **Performance checks** — grid retrieval and publish response times
+
+32 documented test cases in total. See [`docs/test-cases.md`](docs/test-cases.md) for the full list.
+
+## 🛠️ Tools Used
+
+- **Postman** — mock server configuration, manual exploration, automated test scripts (`pm.test`)
+- **Newman** — running the Postman collection from the command line
+- **GitHub Actions** *(optional)* — CI pipeline to run tests automatically on every push
+
+## 📁 Project Structure
+
+```
+├── onair-scheduling-api-documentation.md   → full API reference (endpoints, params, status codes)
+├── postman/
+│   ├── OnAir-Scheduling-Mock.postman_collection.json
+│   └── OnAir-Scheduling.postman_environment.json
+├── docs/
+│   ├── api-design.md            → resource models, business rules, status lifecycle
+│   ├── test-strategy.md
+│   ├── test-scenarios.md
+│   └── test-cases.md
+├── reports/
+│   └── newman-html-report.html
+└── .github/workflows/run-tests.yml
+```
+
+## ▶️ How to Run This Yourself
+
+1. **Set up the mock server (one-time):**
+   - Import `postman/OnAir-Scheduling-Mock.postman_collection.json` into Postman
+   - Right-click the collection → **Mock Collection** → Create Mock Server
+   - Copy the generated mock URL into the `mock_base_url` environment variable
+
+2. **Using Postman (GUI):**
+   - Import `postman/OnAir-Scheduling.postman_environment.json`
+   - Select the "OnAir Scheduling" environment
+   - Click **Run Collection**
+
+3. **Using Newman (command line):**
+   ```bash
+   npm install -g newman
+   newman run postman/OnAir-Scheduling-Mock.postman_collection.json \
+     -e postman/OnAir-Scheduling.postman_environment.json \
+     --reporters cli,html \
+     --reporter-html-export reports/newman-html-report.html
+   ```
+
+## 📊 Sample Result
+
+A sample HTML test report is available at [`reports/newman-html-report.html`](reports/newman-html-report.html).
+
+## 📄 Documentation
+
+- [API Documentation](onair-scheduling-api-documentation.md) — full endpoint reference, parameters, status codes
+- [API Design](docs/api-design.md) — resource models, business rules, status lifecycle
+- [Test Strategy](docs/test-strategy.md) — scope, per-endpoint testing methodology, tools, environment
+- [Test Scenarios](docs/test-scenarios.md) — 32 high-level scenarios by category
+- [Test Cases](docs/test-cases.md) — detailed test cases with steps and expected results
+
+## 💡 Why This Project
+
+Unlike the other API portfolios in this series (tested against real public APIs), this project demonstrates the ability to **design an API contract from domain knowledge** and build a complete test suite around it — the same skill needed when testing a system during early development, before a real backend exists, or when working with proprietary enterprise software that has no public documentation.
+
+## 👤 About
+
+Built by Anca Mitroi as part of a QA/API testing portfolio.
+[LinkedIn](https://linkedin.com/in/anca-mitroi-09919941)
