@@ -1,0 +1,1650 @@
+{
+  "info": {
+    "name": "OnAir Scheduling API - Mock Server Collection",
+    "description": "Mock collection for a TV broadcast scheduling API (OnAir-style), used to power a Postman Mock Server. Import this collection, then create a Mock Server from it in Postman (Collection menu -> Mock Collection).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Programs",
+      "item": [
+        {
+          "name": "Create Program - Valid (TC-01)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/programs",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "programs"
+              ]
+            },
+            "description": "Creates a new program. Returns 201 with the created program.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Evening News\",\n  \"genre\": \"News\",\n  \"durationMinutes\": 30,\n  \"rating\": \"PG\",\n  \"language\": \"en\",\n  \"rightsWindow\": {\n    \"startDate\": \"2026-01-01\",\n    \"endDate\": \"2026-12-31\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"prog_1001\",\n  \"title\": \"Evening News\",\n  \"genre\": \"News\",\n  \"durationMinutes\": 30,\n  \"rating\": \"PG\",\n  \"language\": \"en\",\n  \"rightsWindow\": {\n    \"startDate\": \"2026-01-01\",\n    \"endDate\": \"2026-12-31\"\n  },\n  \"regionalRestrictions\": []\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/programs",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "programs"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Evening News\",\n  \"genre\": \"News\",\n  \"durationMinutes\": 30,\n  \"rating\": \"PG\",\n  \"language\": \"en\",\n  \"rightsWindow\": {\n    \"startDate\": \"2026-01-01\",\n    \"endDate\": \"2026-12-31\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Program by ID (TC-02)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/programs/prog_1001",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "programs",
+                "prog_1001"
+              ]
+            },
+            "description": "Retrieves a program by its ID."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"prog_1001\",\n  \"title\": \"Evening News\",\n  \"genre\": \"News\",\n  \"durationMinutes\": 30,\n  \"rating\": \"PG\",\n  \"language\": \"en\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/programs/prog_1001",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "programs",
+                    "prog_1001"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Program not found\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/programs/prog_1001",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "programs",
+                    "prog_1001"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Program (TC-03)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/programs/prog_1001",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "programs",
+                "prog_1001"
+              ]
+            },
+            "description": "Updates program metadata.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Evening News - Updated\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"prog_1001\",\n  \"title\": \"Evening News - Updated\",\n  \"genre\": \"News\",\n  \"durationMinutes\": 30\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/programs/prog_1001",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "programs",
+                    "prog_1001"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Evening News - Updated\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Program - Success (TC-04)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/programs/prog_1002",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "programs",
+                "prog_1002"
+              ]
+            },
+            "description": "Deletes a program that is not currently scheduled."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Program deleted\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/programs/prog_1002",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "programs",
+                    "prog_1002"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Program - Blocked, In Use (TC-29)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/programs/prog_1001",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "programs",
+                "prog_1001"
+              ]
+            },
+            "description": "Attempts to delete a program currently assigned to a schedule slot."
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Program is currently scheduled and cannot be deleted\",\n  \"conflictingScheduleId\": \"sched_5001\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/programs/prog_1001",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "programs",
+                    "prog_1001"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Schedule",
+      "item": [
+        {
+          "name": "Assign Program to Slot - Valid (TC-05)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule"
+              ]
+            },
+            "description": "Assigns a program to a channel/time slot.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"programId\": \"prog_1001\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:00\",\n  \"endTime\": \"20:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"sched_5001\",\n  \"programId\": \"prog_1001\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:00\",\n  \"endTime\": \"20:30\",\n  \"status\": \"Scheduled\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"programId\": \"prog_1001\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:00\",\n  \"endTime\": \"20:30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Assign Program - Overlapping Slot Rejected (TC-07)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule"
+              ]
+            },
+            "description": "Attempts to schedule a program that overlaps an existing entry on the same channel.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"programId\": \"prog_2002\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:15\",\n  \"endTime\": \"20:45\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Requested slot overlaps with an existing schedule entry\",\n  \"conflictingEntryId\": \"sched_5001\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"programId\": \"prog_2002\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:15\",\n  \"endTime\": \"20:45\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Assign Program - Duration Mismatch (TC-08)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule"
+              ]
+            },
+            "description": "Attempts to schedule a program whose duration does not match the allocated slot.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"programId\": \"prog_1003\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"21:00\",\n  \"endTime\": \"21:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "400 Bad Request",
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Program duration (45 min) does not match slot duration (30 min)\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"programId\": \"prog_1003\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"21:00\",\n  \"endTime\": \"21:30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Assign Program - Midnight Rollover (TC-12)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule"
+              ]
+            },
+            "description": "Schedules a program that spans midnight.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"programId\": \"prog_1005\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"23:30\",\n  \"endTime\": \"00:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"sched_5010\",\n  \"programId\": \"prog_1005\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"23:30\",\n  \"endTime\": \"00:30\",\n  \"endDate\": \"2026-08-03\",\n  \"status\": \"Scheduled\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"programId\": \"prog_1005\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"23:30\",\n  \"endTime\": \"00:30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Assign Program - Rights Window Violation (TC-16)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule"
+              ]
+            },
+            "description": "Attempts to schedule a program outside its licensing rights window.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"programId\": \"prog_1006\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-09-01\",\n  \"startTime\": \"20:00\",\n  \"endTime\": \"20:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "403 Forbidden",
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Program cannot be scheduled outside its licensing rights window\",\n  \"rightsWindow\": {\n    \"startDate\": \"2026-01-01\",\n    \"endDate\": \"2026-06-30\"\n  }\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"programId\": \"prog_1006\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-09-01\",\n  \"startTime\": \"20:00\",\n  \"endTime\": \"20:30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Assign Program - Regional Blackout (TC-18)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule"
+              ]
+            },
+            "description": "Attempts to schedule a program with an active regional blackout restriction.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"programId\": \"prog_1007\",\n  \"channelId\": \"chan_eu_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:00\",\n  \"endTime\": \"20:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "403 Forbidden",
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Program is restricted in this region (EU-blackout)\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"programId\": \"prog_1007\",\n  \"channelId\": \"chan_eu_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:00\",\n  \"endTime\": \"20:30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Schedule Grid (TC-06)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule"
+              ],
+              "query": [
+                {
+                  "key": "channel",
+                  "value": "chan_01"
+                },
+                {
+                  "key": "date",
+                  "value": "2026-08-02"
+                }
+              ]
+            },
+            "description": "Retrieves the schedule grid for a channel/date."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"entries\": [\n    {\n      \"id\": \"sched_5001\",\n      \"programId\": \"prog_1001\",\n      \"startTime\": \"20:00\",\n      \"endTime\": \"20:30\",\n      \"status\": \"Scheduled\"\n    },\n    {\n      \"id\": \"sched_5002\",\n      \"programId\": \"prog_1004\",\n      \"startTime\": \"21:00\",\n      \"endTime\": \"22:00\",\n      \"status\": \"Scheduled\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule"
+                  ],
+                  "query": [
+                    {
+                      "key": "channel",
+                      "value": "chan_01"
+                    },
+                    {
+                      "key": "date",
+                      "value": "2026-08-02"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Publish Schedule Entry - Success (TC-20 step)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule/sched_5001/publish",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule",
+                "sched_5001",
+                "publish"
+              ]
+            },
+            "description": "Publishes a Scheduled entry, moving it toward playout."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"sched_5001\",\n  \"status\": \"Published\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule/sched_5001/publish",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule",
+                    "sched_5001",
+                    "publish"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit Published Entry - Blocked (TC-21)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule/sched_5001",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule",
+                "sched_5001"
+              ]
+            },
+            "description": "Attempts to directly edit a Published entry.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startTime\": \"20:05\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Entry is Published and cannot be edited directly. Submit a change request or unpublish first.\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule/sched_5001",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule",
+                    "sched_5001"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"startTime\": \"20:05\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel Schedule Entry (TC-22)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule/sched_5002/cancel",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule",
+                "sched_5002",
+                "cancel"
+              ]
+            },
+            "description": "Cancels a Scheduled entry, freeing the slot."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"sched_5002\",\n  \"status\": \"Canceled\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule/sched_5002/cancel",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule",
+                    "sched_5002",
+                    "cancel"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit Aired Entry - Blocked (TC-23)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule/sched_4999",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule",
+                "sched_4999"
+              ]
+            },
+            "description": "Attempts to edit an entry that has already aired.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startTime\": \"19:55\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Entry has already Aired and cannot be modified\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule/sched_4999",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule",
+                    "sched_4999"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"startTime\": \"19:55\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Concurrent Edit Conflict (TC-24)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule/sched_5001",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule",
+                "sched_5001"
+              ]
+            },
+            "description": "Second of two near-simultaneous edits to the same entry.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startTime\": \"20:05\",\n  \"version\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "409 Conflict - Optimistic Lock",
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"This entry was modified since you last read it. Refresh and try again.\",\n  \"currentVersion\": 2,\n  \"submittedVersion\": 1\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule/sched_5001",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule",
+                    "sched_5001"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"startTime\": \"20:05\",\n  \"version\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Check Conflict Endpoint (TC-10)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule/check-conflict",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule",
+                "check-conflict"
+              ]
+            },
+            "description": "Validates a proposed slot against existing entries without saving it.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:15\",\n  \"endTime\": \"20:45\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Conflict Found",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"hasConflict\": true,\n  \"conflictingEntryId\": \"sched_5001\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule/check-conflict",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule",
+                    "check-conflict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:15\",\n  \"endTime\": \"20:45\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "200 OK - No Conflict",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"hasConflict\": false\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule/check-conflict",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule",
+                    "check-conflict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:15\",\n  \"endTime\": \"20:45\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rights",
+      "item": [
+        {
+          "name": "Get Rights Window for Program",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/rights/prog_1001",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "rights",
+                "prog_1001"
+              ]
+            },
+            "description": "Retrieves the licensing rights window for a program."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"programId\": \"prog_1001\",\n  \"rightsWindow\": {\n    \"startDate\": \"2026-01-01\",\n    \"endDate\": \"2026-12-31\"\n  },\n  \"regionalRestrictions\": []\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/rights/prog_1001",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "rights",
+                    "prog_1001"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security & Roles",
+      "item": [
+        {
+          "name": "Unauthenticated Request Blocked (TC-28)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule"
+              ],
+              "query": [
+                {
+                  "key": "channel",
+                  "value": "chan_01"
+                },
+                {
+                  "key": "date",
+                  "value": "2026-08-02"
+                }
+              ]
+            },
+            "description": "Sends a request with no Authorization header."
+          },
+          "response": [
+            {
+              "name": "401 Unauthorized",
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Authentication required\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule"
+                  ],
+                  "query": [
+                    {
+                      "key": "channel",
+                      "value": "chan_01"
+                    },
+                    {
+                      "key": "date",
+                      "value": "2026-08-02"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Viewer Role Blocked from Editing (TC-26)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewer_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule"
+              ]
+            },
+            "description": "Attempts to create a schedule entry using a Viewer-role token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"programId\": \"prog_1001\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:00\",\n  \"endTime\": \"20:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "403 Forbidden",
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Insufficient permissions. Viewer role cannot modify the schedule.\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{viewer_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"programId\": \"prog_1001\",\n  \"channelId\": \"chan_01\",\n  \"date\": \"2026-08-02\",\n  \"startTime\": \"20:00\",\n  \"endTime\": \"20:30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Publish Blocked for Non-Approver (TC-27)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewer_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{mock_base_url}}/schedule/sched_5001/publish",
+              "host": [
+                "{{mock_base_url}}"
+              ],
+              "path": [
+                "schedule",
+                "sched_5001",
+                "publish"
+              ]
+            },
+            "description": "Attempts to publish using a role without publish permission."
+          },
+          "response": [
+            {
+              "name": "403 Forbidden",
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Only Scheduler or Approver roles may publish a schedule entry\"\n}",
+              "_postman_previewlanguage": "json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{viewer_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{mock_base_url}}/schedule/sched_5001/publish",
+                  "host": [
+                    "{{mock_base_url}}"
+                  ],
+                  "path": [
+                    "schedule",
+                    "sched_5001",
+                    "publish"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "mock_base_url",
+      "value": "https://your-mock-id.mock.pstmn.io"
+    },
+    {
+      "key": "viewer_token",
+      "value": "viewer-demo-token"
+    },
+    {
+      "key": "scheduler_token",
+      "value": "scheduler-demo-token"
+    },
+    {
+      "key": "approver_token",
+      "value": "approver-demo-token"
+    }
+  ]
+}
